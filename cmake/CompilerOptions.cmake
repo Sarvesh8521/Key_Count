@@ -1,0 +1,10 @@
+function(keyscope_apply_compiler_options target_name)
+    target_compile_features(${target_name} PUBLIC cxx_std_20)
+
+    if(MSVC)
+        target_compile_options(${target_name} PRIVATE /W4 /permissive- /EHsc)
+        target_compile_definitions(${target_name} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    else()
+        target_compile_options(${target_name} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endfunction()

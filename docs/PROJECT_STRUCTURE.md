@@ -1,0 +1,50 @@
+# Repository Structure
+
+```text
+KeyScope/
+  .github/workflows/
+    windows.yml
+  assets/
+    icons/
+    qml/
+  cmake/
+    CompilerOptions.cmake
+  docs/
+    ARCHITECTURE.md
+    PROJECT_STRUCTURE.md
+    database-schema.sql
+    diagrams/
+      class-diagram.md
+      data-flow.md
+      threading.md
+  include/keyscope/
+    analytics/
+    core/
+    database/
+    input_hooks/
+    keyboard_mapper/
+    platform/
+      windows/
+    services/
+    ui/
+    utils/
+  src/
+    analytics/
+    database/
+    input_hooks/
+    keyboard_mapper/
+    platform/
+      windows/
+    services/
+    ui/
+    utils/
+    main.cpp
+  tests/
+    unit/
+  CMakeLists.txt
+  CMakePresets.json
+  README.md
+  vcpkg.json
+```
+
+The `input_hooks` module owns hook event dispatching separately from platform-specific capture code, keeping future Linux/macOS monitor backends out of the analytics and UI layers.

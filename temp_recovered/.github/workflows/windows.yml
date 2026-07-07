@@ -1,0 +1,29 @@
+name: Windows
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: lukka/get-cmake@latest
+
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        run: cmake --preset windows-msvc-vcpkg
+        env:
+          VCPKG_ROOT: C:\vcpkg
+
+      - name: Build
+        run: cmake --build --preset windows-msvc-vcpkg
+
+      - name: Test
+        run: ctest --preset windows-msvc-vcpkg

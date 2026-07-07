@@ -1,0 +1,10 @@
+{
+  "name": "keyscope",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "qtbase",
+    "sqlite3",
+    "spdlog",
+    "nlohmann-json"
+  ]
+}
